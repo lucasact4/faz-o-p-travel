@@ -19,14 +19,11 @@
         position: absolute;
         top: 0; left: 0;
         width: 160px; height: 160px;
-        /* Reduzi um pouco o padding já que não tem mais fundo, 
-           assim a logo aproveita melhor o espaço */
         padding: 10px; 
-        animation: logosGlow 4s infinite alternate ease-in-out;
+        
+        animation: logosGlow 6s infinite alternate ease-in-out;
         z-index: 2;
         
-        /* Dica: Adicione object-fit para garantir que a logo da 
-           Proposito não distorça dependendo das proporções da imagem */
         object-fit: contain; 
     }
 
