@@ -1,0 +1,115 @@
+@use 'variables' as *;
+
+/* ANIMAÇÃO DE PULSO NOS LOGOS (Agora usando filter: drop-shadow) */
+@keyframes logosGlow {
+    0% { 
+        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)) drop-shadow(0 0 10px rgba(196,48,62,0.4)); 
+    }
+    100% { 
+        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba($tropical-color, 0.2)); 
+    }
+}
+
+.logos-wrapper {
+    position: relative;
+    width: 200px; height: 160px;
+    margin: 0 auto;
+    
+    .base-logo {
+        position: absolute;
+        top: 0; left: 0;
+        width: 160px; height: 160px;
+        /* Reduzi um pouco o padding já que não tem mais fundo, 
+           assim a logo aproveita melhor o espaço */
+        padding: 10px; 
+        animation: logosGlow 4s infinite alternate ease-in-out;
+        z-index: 2;
+        
+        /* Dica: Adicione object-fit para garantir que a logo da 
+           Proposito não distorça dependendo das proporções da imagem */
+        object-fit: contain; 
+    }
+
+    .overlay-logo {
+        position: absolute;
+        bottom: -10px; right: 0;
+        width: 80px; height: 80px;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(5px);
+        padding: 5px; 
+        border: 2px solid $tropical-color;
+        border-radius: 50%;
+        z-index: 5;
+        box-shadow: 0 5px 15px rgba($tropical-color, 0.5);
+    }
+}
+
+/* GRUPOS DE CONTATO (Nós de Sistema) */
+.contacts-panel {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+}
+
+.person-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+    width: 100%;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba($tropical-color, 0.2);
+    }
+
+    /* O nome dele fica em destaque sutil, mas os links são comuns */
+    &.developer-node {
+        border-color: rgba($primary-color, 0.15);
+        .node-name { color: #fff; font-weight: 800; }
+    }
+}
+
+.node-role {
+    font-size: 0.65rem;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.node-name {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: 600;
+}
+
+/* LINKS COMPACTOS E UNIFORMES */
+.compact-link {
+    width: 35px; height: 35px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    text-decoration: none;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        border-color: #fff;
+    }
+    
+    // Cores sutis de hover
+    &.linkedin:hover { color: #fff; background: #0a66c2; border-color: #0a66c2; }
+    &.github:hover { color: #fff; background: #111; border-color: #111; }
+    &.instagram:hover { color: #fff; background: #c13584; border-color: #c13584; }
+}

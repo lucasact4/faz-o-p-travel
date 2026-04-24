@@ -1,0 +1,58 @@
+// assets/scss/_base.scss
+@use 'variables' as *;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-base;
+    overflow: hidden;
+    // Fundo padrão agora é o cinza escuro
+    background-color: $secondary-color; 
+    color: $accent-color;
+}
+
+/* ... (O bloco .main-container e .section-slide continua igual) ... */
+.main-container {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar { width: 0px; background: transparent; }
+}
+.section-slide {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Temas das Seções (Atualizados) */
+.bg-dark-theme {
+    background-color: $secondary-color; // Cinza escuro
+    color: $accent-color; // Texto claro
+    
+    // Títulos no fundo escuro ficam brancos para contraste máximo
+    h1, h2, h3 { color: #ffffff; }
+}
+
+.bg-light-theme {
+    background-color: $accent-color; // Fundo claro
+    color: $secondary-color; // Texto escuro
+    
+    // Títulos no fundo claro usam o Vermelho da marca
+    h2, h3, h5, .h4 {
+        color: $primary-color;
+        font-weight: 700;
+    }
+}

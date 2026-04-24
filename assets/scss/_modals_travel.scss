@@ -1,0 +1,113 @@
+@use 'variables' as *;
+
+/* BACKDROP (Fundo atrás do modal) */
+.story-modal-backdrop {
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* CARD PRINCIPAL DO MODAL */
+.story-modal-card {
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 3px solid $primary-color;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba($primary-color, 0.1);
+    border-radius: 24px;
+    color: #e0e0e0;
+}
+
+/* HEADER DO MODAL */
+.story-header {
+    background: rgba(20, 20, 20, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 2.5rem;
+    
+    h3 {
+        font-weight: 900;
+        letter-spacing: -1px;
+        background: linear-gradient(90deg, #fff 0%, #aaa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    small {
+        color: $tropical-color;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        font-size: 0.7rem;
+    }
+}
+
+/* GRID DE GALERIA (Estilo Arquivo) */
+.bg-dark-grid {
+    background-image: radial-gradient(rgba(196, 48, 62, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.gallery-grid-item {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: $tropical-color;
+        transform: scale(1.02);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+}
+
+/* SIDEBAR (Apenas para Achievements) */
+.modal-sidebar {
+    background: #050505 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+    
+    .hover-bg-dark:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+}
+
+/* MAPAS E VÍDEOS (HUD Style) */
+.map-card-dark, .video-vertical-container {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+}
+
+.gallery-grid-item video {
+    background: #000;
+    /* Faz o vídeo mostrar o primeiro frame como thumbnail */
+    object-fit: cover;
+}
+
+/* Adicione um ícone de play pequeno no canto para vídeos na galeria */
+.gallery-grid-item {
+    position: relative;
+    &::after {
+        content: '\f04b'; /* Ícone de play do FontAwesome */
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(196, 48, 62, 0.8);
+        color: white;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+}
+
+/* Só mostra o ícone se o elemento contiver um vídeo (seletor avançado) */
+.gallery-grid-item:has(video)::after {
+    opacity: 1;
+}

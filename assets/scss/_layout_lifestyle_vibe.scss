@@ -1,0 +1,109 @@
+@use 'variables' as *;
+
+/* CONTAINER DO LABORATÓRIO (Dark Version) */
+.genetics-urban-panel {
+    background: linear-gradient(135deg, #050505 0%, #0a0a0a 100%);
+    border-radius: 40px;
+    border: 1px solid rgba($primary-color, 0.2);
+    position: relative;
+    padding: 4rem;
+    overflow: hidden;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.9), 0 40px 80px rgba(0,0,0,0.8);
+
+    /* Grade de Análise Técnica */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: 
+            linear-gradient(rgba($primary-color, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba($primary-color, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+    }
+}
+
+/* COMPOSIÇÃO DE LÂMINAS VERTICAIS (Portrait) */
+.specimen-composition {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    height: 500px;
+    position: relative;
+
+    .specimen-card {
+        background: #000;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 8px;
+        border-radius: 4px;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        cursor: pointer;
+        position: relative;
+        width: 180px; /* Largura fixa para manter o formato em pé */
+        height: 320px; /* Altura maior para o modo retrato */
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.5) contrast(1.2);
+            transition: all 0.5s ease;
+        }
+
+        /* Linha de Scanner Animada */
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: $primary-color;
+            box-shadow: 0 0 15px $primary-color;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .specimen-id {
+            position: absolute;
+            top: -15px; left: 10px;
+            background: #000;
+            color: $primary-color;
+            font-family: 'Consolas', monospace;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border: 1px solid $primary-color;
+        }
+
+        &:hover {
+            transform: scale(1.1) translateY(-20px);
+            border-color: $primary-color;
+            z-index: 10;
+            box-shadow: 0 0 30px rgba($primary-color, 0.3);
+
+            img { filter: saturate(1.1) contrast(1); }
+            &::after { animation: scan 2s linear infinite; opacity: 1; }
+        }
+
+        /* Efeito de empilhamento vertical desalinhado */
+        &:nth-child(1) { transform: rotate(-5deg) translateY(20px); }
+        &:nth-child(2) { transform: rotate(2deg) translateY(-20px); }
+        &:nth-child(3) { transform: rotate(-3deg) translateY(40px); }
+    }
+}
+
+/* ANIMAÇÃO DE SCANNER */
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* DNA E GRÁFICOS DE FUNDO */
+.lab-overlay-icon {
+    position: absolute;
+    font-size: 15rem;
+    color: $primary-color;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+    &.dna { top: 10%; right: -5%; transform: rotate(15deg); }
+    &.atom { bottom: -5%; left: 5%; }
+}

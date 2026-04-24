@@ -1,0 +1,16 @@
+// assets/scss/_variables.scss
+
+// PALETA DE CORES "PROPÓSITO DIGITAL" (Sem Azul)
+$primary-color: #c4303e;    // Vermelho Propósito
+$tropical-color: #ff7043;   // NOVO: Laranja Tropical (O que estava faltando!)
+$secondary-color: #1a1a1a;  // Cinza Chumbo
+$accent-color: #ffffff;     // Branco Puro
+
+// Cor de Destaque (Botões, Links ativos, Bordas) -> AGORA É VERMELHO
+$highlight-color: $primary-color; 
+
+// Cor da linha do tempo (Vermelho translúcido)
+$timeline-line: rgba($primary-color, 0.5);
+
+// Fontes
+$font-family-base: 'Montserrat', sans-serif;

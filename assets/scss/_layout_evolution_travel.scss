@@ -1,0 +1,204 @@
+@use 'variables' as *;
+
+/* CORES LOCAIS CYBER-TROPICAL */
+$terminal-bg: #0a0a0c;
+$terminal-green: #00ff41;
+$tropical-orange: #ff7043;
+$ruby-red: #c4303e;
+
+/* CONTAINER PRINCIPAL DO DIA 3 */
+.cyber-tropical-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+/* CARTÃO CREDENCIAL (ID BADGE) */
+.cyber-badge-card {
+    background: $terminal-bg;
+    border: 1px solid rgba($tropical-orange, 0.3);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba($ruby-red, 0.15) inset;
+    transition: all 0.4s ease;
+
+    /* Efeito de Scanline e Matriz */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .hero-bg-wrapper {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: #000;
+        
+        img {
+            width: 100%; height: 100%; object-fit: cover;
+            opacity: 0.4;
+            filter: contrast(1.2) saturate(0.8) sepia(0.5) hue-rotate(-15deg);
+            transition: all 0.5s ease;
+        }
+    }
+
+    .badge-content {
+        position: relative;
+        z-index: 10;
+        padding: 4rem 2rem;
+        background: radial-gradient(circle at center, rgba($terminal-bg, 0.4) 0%, rgba($terminal-bg, 0.9) 100%);
+        min-height: 450px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &:hover {
+        border-color: $tropical-orange;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 40px rgba($tropical-orange, 0.3) inset;
+        .hero-bg-wrapper img { opacity: 0.6; transform: scale(1.05); filter: contrast(1.1) saturate(1.2); }
+    }
+}
+
+/* TERMINAL BRIEFING */
+.tropical-terminal-window {
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    margin-top: -30px; /* Sobrepõe levemente o card principal */
+    position: relative;
+    z-index: 20;
+
+    .terminal-header {
+        background: #1a1a1a;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #333;
+
+        .mac-btns {
+            display: flex;
+            gap: 8px;
+            span {
+                width: 12px; height: 12px; border-radius: 50%;
+                &.close { background: #ff5f56; }
+                &.min { background: #ffbd2e; }
+                &.max { background: #27c93f; }
+            }
+        }
+
+        .terminal-title {
+            flex-grow: 1;
+            text-align: center;
+            color: #888;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-right: 44px; /* Compensa os botões para centralizar */
+        }
+    }
+
+    .terminal-body {
+        padding: 25px;
+        font-family: 'Consolas', monospace;
+        color: $terminal-green;
+        font-size: 1rem;
+        line-height: 1.7;
+        
+        .prompt-user { color: $tropical-orange; font-weight: bold; }
+        .prompt-path { color: #3b8eea; font-weight: bold; }
+        .prompt-char { color: #fff; margin-right: 10px; }
+        
+        .typewriter-text {
+            color: #ccc;
+            display: inline;
+        }
+    }
+}
+
+/* BOTÕES HACKER */
+.btn-cyber-green {
+    background: rgba($terminal-green, 0.1);
+    color: $terminal-green;
+    border: 1px solid $terminal-green;
+    &:hover { background: $terminal-green; color: #000; box-shadow: 0 0 20px rgba($terminal-green, 0.6); }
+}
+
+.btn-cyber-orange {
+    background: rgba($tropical-orange, 0.1);
+    color: $tropical-orange;
+    border: 1px solid $tropical-orange;
+    &:hover { background: $tropical-orange; color: #000; box-shadow: 0 0 20px rgba($tropical-orange, 0.6); }
+}
+
+.btn-cyber-red {
+    background: rgba($ruby-red, 0.2);
+    color: #fff;
+    border: 1px solid $ruby-red;
+    &:hover { background: $ruby-red; color: #fff; box-shadow: 0 0 20px rgba($ruby-red, 0.6); }
+}
+
+/* --- ANIMAÇÃO DE ÍCONES HACKER FLUTUANTES (UPGRADE MATRIX) --- */
+.cyber-floating-icons {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1; 
+
+    i {
+        position: absolute;
+        bottom: -20%; /* Começa bem abaixo da tela para não pipocar de repente */
+        left: var(--pos);
+        font-size: var(--size); /* Agora usa a variável de tamanho do Vue */
+        color: rgba(0, 255, 65, 0.04); /* Opacidade sutil para não poluir a leitura */
+        text-shadow: 0 0 10px rgba(196, 48, 62, 0.1);
+        animation: cyberFloat var(--dur) linear infinite;
+        animation-delay: var(--delay);
+        
+        /* O ícone do Ruby continua com destaque avermelhado */
+        &.fa-gem {
+            color: rgba(196, 48, 62, 0.05);
+            text-shadow: 0 0 15px rgba(196, 48, 62, 0.2);
+        }
+    }
+}
+
+@keyframes cyberFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1; /* Aparece logo após entrar na tela */
+    }
+    90% {
+        opacity: 1; /* Começa a sumir no topo */
+    }
+    100% {
+        transform: translateY(-130vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Ajuste fino nas cores do Terminal */
+.tropical-terminal-window .terminal-body {
+    .prompt-user { color: #ff7043; } /* Laranja Tropical */
+    .prompt-path { color: #00ff41; } /* Verde Terminal */
+    .typewriter-text { color: #d4d4d4; }
+}

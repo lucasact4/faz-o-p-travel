@@ -1,0 +1,40 @@
+@use 'variables' as *;
+
+/* Ajuste do tema claro padrão para algo menos agressivo */
+.bg-light-theme {
+    background-color: #f8f9fa !important; // Um cinza gelo muito suave
+    color: #333;
+}
+
+/* Container de Decorações de Fundo */
+.bg-decorations {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; // Garante que não atrapalhe cliques
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.04; // Sutil como uma marca d'água
+}
+
+.decor-icon {
+    position: absolute;
+    color: currentColor; // Puxa a cor do texto da seção (preto ou branco)
+}
+
+/* Ícones de Genética/Laboratório */
+.dna-1 { top: 10%; left: 5%; font-size: 25rem; transform: rotate(15deg); }
+.dna-2 { bottom: -5%; right: 10%; font-size: 20rem; transform: rotate(-20deg); }
+.lab-1 { top: 40%; right: -5%; font-size: 15rem; transform: rotate(10deg); }
+.lab-2 { bottom: 20%; left: -2%; font-size: 12rem; transform: rotate(-10deg); }
+
+/* Animação suave para as marcas d'água */
+.bg-decorations .decor-icon {
+    animation: floatSlow 20s infinite alternate ease-in-out;
+}
+
+@keyframes floatSlow {
+    from { transform: translateY(0) rotate(var(--r, 0deg)); }
+    to { transform: translateY(-30px) rotate(calc(var(--r, 0deg) + 10deg)); }
+}

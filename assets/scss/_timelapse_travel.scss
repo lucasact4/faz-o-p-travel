@@ -1,0 +1,82 @@
+@use 'variables' as *;
+
+.timelapse-journey {
+    background: linear-gradient(180deg, #170800 0%, #0a0a0a 100%);
+    position: relative;
+
+    // Linha de Conexão Estilo Rota de Avião
+    &::before {
+        content: '';
+        position: absolute;
+        top: 55%;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, rgba($tropical-color, 0.3) 0, rgba($tropical-color, 0.3) 10px, transparent 10px, transparent 20px);
+        z-index: 1;
+        @media (max-width: 992px) { display: none; } // Esconde no mobile pois o grid vira vertical
+    }
+}
+
+.travel-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    z-index: 2;
+    overflow: hidden;
+
+    &:hover {
+        transform: translateY(-15px);
+        background: rgba(255, 255, 255, 0.07);
+        border-color: $tropical-color;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba($tropical-color, 0.2);
+
+        .card-icon-wrap {
+            background: $primary-color;
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .travel-badge {
+            background: $tropical-color !important;
+            color: white !important;
+        }
+    }
+}
+
+.card-icon-wrap {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: $tropical-color;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.travel-badge {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #aaa !important;
+    transition: all 0.3s;
+}
+
+.journey-number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.05);
+    font-family: 'Montserrat', sans-serif;
+}

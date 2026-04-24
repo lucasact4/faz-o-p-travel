@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão SP - Tropical on Rails</title>
+
+    <link rel="icon" type="image/svg+xml" href="./assets/img/tropical_logo.svg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/scss/style.css">
+
+    <style>
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="app" v-cloak>
+        <navigation :current="currentSection" :total="totalSections" @navigate="scrollTo"></navigation>
+
+        <main class="main-container" id="scrollContainer" @scroll="handleScroll">
+            
+            <cover-section id="section-0"></cover-section>
+            
+            <time-lapse id="section-1" :timeline="timelineResumo"></time-lapse>
+
+            <life-phase 
+                v-for="(fase, index) in fasesDaVida" 
+                :key="index"
+                :id="'section-' + (index + 2)"
+                :data="fase"
+                :is-inverted="index % 2 !== 0"
+                :is-dark="index % 2 === 0">
+            </life-phase>
+
+            <footer-section :id="'section-' + (fasesDaVida.length + 2)"></footer-section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+        }
+      }
+    </script>
+    
+    <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
