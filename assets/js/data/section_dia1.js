@@ -21,6 +21,14 @@ export const sectionDia1 = {
         {
             titulo: "O Voo e o Famoso Aleatório",
             texto: "Minha primeira experiência real voando (Lucas). Renato ficou apreciando a vista da janela comigo, enquanto o Thiago se distraía com caça-palavras. O melhor de tudo? O Thiago acabou aparecendo no fundo da foto de um famoso que estava no mesmo voo.",
+            
+            // Adicionado os vídeos dentro do tópico para o ModalStory renderizar
+            videos: [
+                { src: 'https://www.youtube-nocookie.com/embed/y_p31dGN3RI', titulo: 'Decolagem', isYoutube: true },
+                { src: 'https://www.youtube-nocookie.com/embed/HHIyvE0cFqI', titulo: 'Trajeto', isYoutube: true },
+                { src: 'https://www.youtube-nocookie.com/embed/Tv-616JyD44', titulo: 'Pouso', isYoutube: true }
+            ],
+
             galeria: [
                 './assets/img/day_1/aviao_1.jpg',
                 './assets/img/day_1/aviao_2.jpg',
@@ -50,15 +58,17 @@ export const sectionDia1 = {
         }
     ],
 
-    // Separamos os vídeos para o layout conseguir renderizar players e não bugar a galeria de imagens
+    // Mantidos para a "Film Strip" principal
     videosDestaque: [
-        { src: './assets/img/day_1/aviao_4.mp4', titulo: 'Decolagem' },
-        { src: './assets/img/day_1/aviao_5.mp4', titulo: 'Trajeto' },
-        { src: './assets/img/day_1/aviao_6.mp4', titulo: 'Pouso' }
+        { src: 'https://www.youtube-nocookie.com/embed/y_p31dGN3RI', titulo: 'Decolagem', isYoutube: true },
+        { src: 'https://www.youtube-nocookie.com/embed/HHIyvE0cFqI', titulo: 'Trajeto', isYoutube: true },
+        { src: 'https://www.youtube-nocookie.com/embed/Tv-616JyD44', titulo: 'Pouso', isYoutube: true }
     ],
+
+    // Para o ModalGallery capturar os iframes
     galeriaExtra: [
-        './assets/img/day_1/aviao_4.mp4',
-        './assets/img/day_1/aviao_5.mp4',
-        './assets/img/day_1/aviao_6.mp4'
+        'https://www.youtube-nocookie.com/embed/y_p31dGN3RI',
+        'https://www.youtube-nocookie.com/embed/HHIyvE0cFqI',
+        'https://www.youtube-nocookie.com/embed/Tv-616JyD44'
     ]
 };

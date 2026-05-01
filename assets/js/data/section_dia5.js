@@ -53,9 +53,19 @@ export const sectionDia5 = {
                 './assets/img/day_5/janela_do_aviao_voando.jpg',
                 './assets/img/day_5/aeroporto_janela_aviao.jpg'
             ],
+            // Vídeo convertido para o Embed do YouTube Shorts!
             videos: [
-                { src: './assets/img/day_5/video_chegando_em_recife.mp4', titulo: "Pouso em Recife" }
+                { 
+                    src: 'https://www.youtube-nocookie.com/embed/wlD-lvwF_Vo', 
+                    titulo: "Pouso em Recife", 
+                    isYoutube: true 
+                }
             ]
         }
+    ],
+
+    // Adicionado para caso você acione o ModalGallery neste dia
+    galeriaExtra: [
+        'https://www.youtube-nocookie.com/embed/wlD-lvwF_Vo'
     ]
 };

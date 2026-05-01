@@ -18,17 +18,35 @@ export const sectionDia4 = {
         {
             titulo: "Passaporte Carimbado",
             texto: "O segundo dia teve um ritmo diferente. Absorvemos as últimas palestras (incluindo o Fabio Akita) e garantimos o nosso passaporte do evento devidamente preenchido e carimbado.",
+            
+            // Transformando o tropical_video.mp4 em YouTube Embed
+            videos: [
+                { 
+                    src: 'https://www.youtube-nocookie.com/embed/XWA6PkLiGok', 
+                    titulo: "Clima do Tropical", 
+                    isYoutube: true 
+                }
+            ],
+
+            // Galeria limpa, só com as imagens
             galeria: [
                 './assets/img/day_4/passaporte_rails.jpg',
-                './assets/img/day_4/akita_tropical.jpeg',
-                './assets/img/day_4/tropical_video.mp4'
+                './assets/img/day_4/akita_tropical.jpeg'
             ]
         },
         {
             titulo: "A Equipe e a Resenha",
             texto: "Neste dia tiramos menos fotos posadas e focamos no evento. Gravamos um vídeo bem descontraído da equipe e aproveitamos o finalzinho do evento.",
+            
+            videos: [
+                { 
+                    src: 'https://www.youtube-nocookie.com/embed/ds0bLCGmSEA', 
+                    titulo: "Resenha da Equipe", 
+                    isYoutube: true 
+                }
+            ],
+
             galeria: [
-                './assets/img/day_4/video_equipe.mp4',
                 './assets/img/day_4/foto_equipe.jpg',
                 './assets/img/day_4/equipe_no_tropical.jpg',
                 './assets/img/day_4/thiago_na_cadeira.jpg',
@@ -48,8 +66,10 @@ export const sectionDia4 = {
         }
     ],
     
-    // Todas as outras fotos de ambiente entram aqui para o botão "Assets (X)" abrir tudo
+    // Adicionamos os links de vídeo na galeriaExtra para que o ModalGallery consiga puxá-los!
     galeriaExtra: [
+        'https://www.youtube-nocookie.com/embed/XWA6PkLiGok', // Vídeo Clima
+        'https://www.youtube-nocookie.com/embed/ds0bLCGmSEA', // Vídeo Resenha
         './assets/img/day_4/tropical_1.jpg',
         './assets/img/day_4/tropical_2.jpg',
         './assets/img/day_4/tropical_3.jpg',

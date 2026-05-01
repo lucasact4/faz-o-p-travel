@@ -48,24 +48,42 @@ export default {
                         
                         <div class="d-flex flex-column align-items-center gap-4" data-aos="fade-up" data-aos-delay="200">
                             
+                            <!-- ROLO DE FILME (Atualizado para YouTube Shorts e MP4) -->
                             <div v-if="data.videosDestaque && data.videosDestaque.length > 0" class="film-strip shadow-lg">
                                 <div v-for="(video, idx) in data.videosDestaque" 
                                     :key="'vid'+idx" 
-                                    class="film-frame"
+                                    class="film-frame bg-black position-relative"
                                     @click="$emit('open-lightbox', video.src, data.videosDestaque.map(v => v.src))">
-                                    <video :src="video.src" muted onmouseover="this.play()" onmouseout="this.pause()"></video>
                                     
-                                    <div class="position-absolute top-50 start-50 translate-middle" style="pointer-events: none;">
-                                        <i class="fas fa-play-circle text-white opacity-50" style="font-size: 1.5rem; text-shadow: 0 0 10px rgba(0,0,0,0.8);"></i>
+                                    <!-- Se for Youtube (Miniatura Iframe Oculta para Cliques) -->
+                                    <iframe v-if="video.isYoutube" 
+                                            :src="video.src + '?autoplay=1&mute=1&controls=0&rel=0&loop=1&playsinline=1&modestbranding=1&playlist=' + video.src.split('/').pop()"
+                                            frameborder="0" 
+                                            class="w-100 h-100 position-absolute start-0 top-0" 
+                                            style="pointer-events: none; opacity: 0.6; transform: scale(1.35);">
+                                    </iframe>
+
+                                    <!-- Fallback se for MP4 local -->
+                                    <video v-else :src="video.src" muted onmouseover="this.play()" onmouseout="this.pause()" class="w-100 h-100 object-fit-cover"></video>
+                                    
+                                    <!-- Ícone centralizado -->
+                                    <div class="position-absolute top-50 start-50 translate-middle" style="pointer-events: none; z-index: 5;">
+                                        <i :class="video.isYoutube ? 'fab fa-youtube text-danger' : 'fas fa-play-circle text-white'" 
+                                           style="font-size: 1.5rem; text-shadow: 0 0 10px rgba(0,0,0,0.8); opacity: 0.8;"></i>
                                     </div>
                                 </div>
                             </div>
 
+                            <!-- FOTOS EXTRAS (Grid abaixo do Rolo de Filme) -->
                             <div class="video-evidence-grid shadow-lg p-2 rounded" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap;">
                                 <div v-for="(img, idx) in todasAsFotos.slice(1, 6)" :key="idx" 
                                      class="video-tape" 
                                      @click="$emit('open-lightbox', img)">
-                                    <img :src="img" loading="lazy">
+                                    
+                                    <!-- Fallback visual caso a imagem da galeriaExtra seja um link de Youtube -->
+                                    <img v-if="typeof img === 'string' && img.includes('youtube')" src="./assets/img/tropical_logo.svg" loading="lazy" style="filter: grayscale(100%) opacity(0.5); object-fit: contain; padding: 10px;">
+                                    <img v-else :src="img" loading="lazy">
+                                    
                                     <div class="play-overlay"><i class="fas fa-search-plus"></i></div>
                                 </div>
                                 

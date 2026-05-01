@@ -26,14 +26,23 @@ export default {
                         </div>
 
                         <div class="d-flex flex-wrap gap-3">
-                            <button class="btn btn-mission-action px-4" @click="$emit('open-story')">
+                            
+                            <!-- Botão Principal Corrigido (Fundo colorido, texto branco e destaque) -->
+                            <button class="btn px-4 py-2 fw-bold text-white shadow-lg d-flex align-items-center transition-all" 
+                                    style="background: #c4303e; border: 1px solid #ff7043; letter-spacing: 0.5px;" 
+                                    @click="$emit('open-story')"
+                                    onmouseover="this.style.filter='brightness(1.2)'" 
+                                    onmouseout="this.style.filter='brightness(1)'">
                                 <i class="fas fa-terminal me-2"></i> Abrir Log de Campo
                             </button>
+                            
+                            <!-- Botão de Assets Original (Intacto) -->
                             <button class="btn btn-outline-secondary rounded-pill px-4 fw-bold shadow-sm" 
                                     style="font-size: 0.75rem; border-style: dashed;"
                                     @click="$emit('open-gallery')">
                                 <i class="fas fa-dna me-2"></i> Sequência de Assets
                             </button>
+                            
                         </div>
                     </div>
 

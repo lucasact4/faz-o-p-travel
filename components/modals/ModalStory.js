@@ -34,13 +34,49 @@ export default {
                     <div v-if="data.layout !== 'achievements'" class="story-body custom-scroll" style="max-height: 80vh;">
                         
                         <div v-if="data.layout === 'biography' || data.layout === 'evolution'">
+                            
+                            <!-- LOOP DOS TÓPICOS (Isso você já tem) -->
                             <div v-for="(topico, index) in data.topicos" :key="index" class="mb-5 fade-in-text">
                                 <div class="d-flex align-items-center mb-3">
                                     <div class="bg-danger" style="width: 4px; height: 24px; margin-right: 15px;"></div>
                                     <h4 class="text-white fw-bold mb-0">{{ topico.titulo }}</h4>
                                 </div>
+                                
                                 <div class="story-text mb-4 ps-4 text-white-50" v-html="topico.texto"></div>
                                 
+                                <div v-if="topico.videos && topico.videos.length > 0" class="row g-4 mb-4 ps-4">
+                                    <div v-for="(vid, vIdx) in topico.videos" :key="'yt'+vIdx" class="col-md-8 col-lg-5">
+                                        <div class="video-vertical-container shadow-lg border border-success border-opacity-25 rounded overflow-hidden">
+                                            
+                                            <!-- Cabeçalho do Vídeo -->
+                                            <div class="bg-black p-2 border-bottom border-success border-opacity-25 d-flex justify-content-between align-items-center">
+                                                <small class="text-success font-monospace" style="font-size: 0.65rem;">
+                                                    <i :class="vid.isYoutube ? 'fab fa-youtube' : 'fas fa-video'" class="me-1"></i> STREAM_FEED // {{ vid.titulo }}
+                                                </small>
+                                                <i class="fas fa-circle text-success animate-blink" style="font-size: 0.5rem;"></i>
+                                            </div>
+                                            
+                                            <!-- Player com a altura forçada inline para não sumir -->
+                                            <div class="ratio bg-black" style="--bs-aspect-ratio: 177.77%;">
+                                                <!-- Se for Youtube, usa IFRAME -->
+                                                <iframe v-if="vid.isYoutube" 
+                                                        :src="vid.src" 
+                                                        title="YouTube video player" 
+                                                        frameborder="0" 
+                                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                                        allowfullscreen>
+                                                </iframe>
+                                                
+                                                <!-- Se for Local, usa VIDEO -->
+                                                <video v-else controls class="w-100 h-100">
+                                                    <source :src="vid.src" type="video/mp4">
+                                                </video>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- GALERIA DE FOTOS -->
                                 <div v-if="topico.galeria" class="row g-3 ps-4">
                                     <div v-for="(img, i) in topico.galeria" :key="i" class="col-6 col-md-4">
                                         <div class="gallery-grid-item ratio ratio-16x9 shadow-sm" @click="$emit('open-lightbox', img, topico.galeria)">
@@ -51,6 +87,34 @@ export default {
                                     </div>
                                 </div>
                             </div>
+                            
+                            <!-- ========================================== -->
+                            <!-- NOVO: BOTÃO DA DOCUMENTAÇÃO NO FINAL DO LOG -->
+                            <!-- ========================================== -->
+                            <div v-if="data.linkDocumentacao" class="mt-2 mb-5 p-4 rounded-4 border border-success border-opacity-25 text-center position-relative overflow-hidden" style="background: rgba(0,255,65,0.03);">
+                                
+                                <!-- Textura de fundo estilo "scan" -->
+                                <div class="position-absolute top-0 start-0 w-100 h-100" style="background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,255,65,0.02) 10px, rgba(0,255,65,0.02) 20px); pointer-events: none;"></div>
+                                
+                                <div class="position-relative z-1">
+                                    <h5 class="text-white font-monospace fw-bold mb-3 d-flex align-items-center justify-content-center">
+                                        <i class="fas fa-database text-success me-2"></i> KNOWLEDGE_BASE_READY
+                                    </h5>
+                                    
+                                    <p class="text-white-50 mb-4" style="font-size: 0.95rem;">
+                                        Os registros técnicos adquiridos neste log foram compilados. A documentação completa pode ser acessada na base externa.
+                                    </p>
+                                    
+                                    <a :href="data.linkDocumentacao" target="_blank" 
+                                       class="btn px-4 py-3 fw-bold text-white rounded-pill d-inline-flex align-items-center transition-all text-decoration-none" 
+                                       style="background: #198754; border: 1px solid #20c997; box-shadow: 0 0 15px rgba(25,135,84,0.4);"
+                                       onmouseover="this.style.filter='brightness(1.2)'" 
+                                       onmouseout="this.style.filter='brightness(1)'">
+                                        <i class="fas fa-external-link-square-alt me-2"></i> Acessar Documentação Técnica
+                                    </a>
+                                </div>
+                            </div>
+
                         </div>
 
                         <div v-if="data.layout === 'lifestyle'">
@@ -181,18 +245,35 @@ export default {
                                         
                                         <div class="story-text text-white-50 mb-4" style="line-height: 1.8; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);" v-html="cap.texto"></div>
                                         
+                                        <!-- ========================================== -->
+                                        <!-- BLOCO DE VÍDEOS CORRIGIDO PARA ACHIEVEMENTS -->
+                                        <!-- ========================================== -->
                                         <div v-if="cap.videos && cap.videos.length > 0" class="row g-4 mb-4">
                                             <div v-for="(vid, vIdx) in cap.videos" :key="vIdx" class="col-md-9 col-lg-8">
                                                 <div class="video-vertical-container shadow-lg border border-danger border-opacity-25 rounded overflow-hidden position-relative">
+                                                    
+                                                    <!-- Cabeçalho -->
                                                     <div class="bg-black p-2 border-bottom border-danger border-opacity-25 d-flex justify-content-between align-items-center">
-                                                        <small class="text-danger font-monospace" style="font-size: 0.65rem;">REC_FEED // {{ vid.titulo }}</small>
+                                                        <small class="text-danger font-monospace" style="font-size: 0.65rem;">
+                                                            <i :class="vid.isYoutube ? 'fab fa-youtube' : 'fas fa-video'" class="me-1"></i> REC_FEED // {{ vid.titulo }}
+                                                        </small>
                                                         <i class="fas fa-circle text-danger animate-blink" style="font-size: 0.5rem;"></i>
                                                     </div>
-                                                    <div class="ratio ratio-16x9 bg-black">
-                                                        <video controls class="w-100 h-100">
+                                                    
+                                                    <!-- Player adaptado para Iframe/YouTube -->
+                                                    <div class="ratio bg-black" style="--bs-aspect-ratio: 177.77%;">
+                                                        <iframe v-if="vid.isYoutube" 
+                                                                :src="vid.src" 
+                                                                title="YouTube video player" 
+                                                                frameborder="0" 
+                                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                                                allowfullscreen>
+                                                        </iframe>
+                                                        <video v-else controls class="w-100 h-100">
                                                             <source :src="vid.src" type="video/mp4">
                                                         </video>
                                                     </div>
+                                                    
                                                 </div>
                                             </div>
                                         </div>
